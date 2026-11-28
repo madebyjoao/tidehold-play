@@ -28,7 +28,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#e7c48d;color:var(--in
 .ic{width:18px;height:18px;flex:none;display:block}
 /* HUD */
 #db-hud{position:absolute;top:var(--top);left:var(--lft);right:var(--rgt);display:grid;grid-template-columns:1fr auto;gap:6px 8px;pointer-events:none}
-body:not(.db-ingame) #db-hud,body:not(.db-ingame) #db-stick{display:none}
+body:not(.db-ingame) #db-hud,body:not(.db-ingame) #db-stick,body:not(.db-ingame) #db-ghost{display:none}
 .db-l,.db-r{display:flex;align-items:center;gap:8px;pointer-events:auto}
 .db-lv{position:relative;display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 10px 4px 4px}
 .db-lv b{width:30px;height:30px;border-radius:9px;background:linear-gradient(180deg,#3fc6b8,#1d8077);display:grid;place-items:center;font-size:15px;font-weight:900}
@@ -46,6 +46,11 @@ body:not(.db-ingame) #db-hud,body:not(.db-ingame) #db-stick{display:none}
 /* joystick */
 #db-stick{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:2px solid rgba(255,246,230,.45);background:rgba(42,26,14,.18);display:none}
 #db-stick.on{display:block}
+#db-ghost{position:absolute;left:50%;bottom:calc(var(--bot) + 24px);width:80px;height:80px;margin-left:-40px;border-radius:50%;border:2px dashed rgba(255,246,230,.45);transition:opacity .3s;opacity:.8}
+#db-ghost .db-knob{width:40px;height:40px;margin:-20px 0 0 -20px;background:rgba(255,246,230,.4);box-shadow:none;animation:db-nudge 1.6s ease-in-out infinite}
+#db-ghost span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font-size:12px;font-weight:700;white-space:nowrap;color:#4a2a10}
+#db-ghost.hide{opacity:0}
+@keyframes db-nudge{25%{transform:translate(18px,0)}75%{transform:translate(-18px,0)}}
 .db-knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(255,246,230,.75);box-shadow:0 2px 10px rgba(0,0,0,.3)}
 /* numbers & toasts */
 #db-nums{position:absolute;inset:0;overflow:hidden}
@@ -130,6 +135,7 @@ body:not(.db-ingame) #db-hud,body:not(.db-ingame) #db-stick{display:none}
   #db-hud{grid-template-columns:auto 1fr auto}.db-hpbar{grid-column:2;grid-row:1;align-self:center;justify-self:center;width:100%;max-width:300px}.db-r{grid-column:3}
   .db-boss{grid-column:1/-1}
   #db-toasts{top:calc(var(--top) + 54px)}
+  #db-ghost{left:calc(var(--lft) + 30px);margin-left:0;bottom:calc(var(--bot) + 30px)}
   .db-home{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:16px 40px}
   .db-skill{min-height:150px}
   .db-endbtns{flex-direction:row;flex-wrap:wrap}.db-endbtns>*{flex:1 1 30%}
@@ -140,6 +146,6 @@ body:not(.db-ingame) #db-hud,body:not(.db-ingame) #db-stick{display:none}
 <body>
 <canvas id="c"></canvas>
 <div id="ui"></div>
-<script src="app.js?v=6ddefd7a"></script>
+<script src="app.js?v=d8e5d9c3"></script>
 </body>
 </html>
