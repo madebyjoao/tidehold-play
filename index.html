@@ -55,7 +55,7 @@ body:not(.db-ingame) #db-hud,body:not(.db-ingame) #db-stick,body:not(.db-ingame)
 /* numbers & toasts */
 #db-nums{position:absolute;inset:0;overflow:hidden}
 .db-num{position:absolute;transform:translate(-50%,-50%);font:900 15px -apple-system,sans-serif;color:#fff;text-shadow:0 1px 0 #5a2f12,0 0 4px rgba(90,47,18,.8);animation:db-up .7s ease-out forwards;white-space:nowrap}
-.db-num.crit{color:#ffd23a;font-size:20px}.db-num.burn{color:#ffb347;font-size:12px}.db-num.poison{color:#9dff6a;font-size:12px}.db-num.hurt{color:#ff6b5a;font-size:18px}.db-num.dodge{color:#d8f6ff;font-size:14px}
+.db-num.crit{color:#ffd23a;font-size:20px}.db-num.burn{color:#ffb347;font-size:12px}.db-num.poison{color:#9dff6a;font-size:12px}.db-num.hurt{color:#ff6b5a;font-size:18px}.db-num.dodge{color:#d8f6ff;font-size:14px}.db-num.heal{color:#7dffa0;font-size:15px}
 @keyframes db-up{from{opacity:1;margin-top:0}to{opacity:0;margin-top:-34px}}
 #db-toasts{position:absolute;top:calc(var(--top) + 96px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:min(92vw,420px)}
 .db-toast{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;text-align:center;animation:db-in .3s;transition:opacity .4s}
@@ -131,12 +131,47 @@ body:not(.db-ingame) #db-hud,body:not(.db-ingame) #db-stick,body:not(.db-ingame)
 .db-earn{display:flex;align-items:center;justify-content:center;gap:8px;font-size:26px;font-weight:900}.db-earn .ic{width:28px;height:28px;color:var(--gold)}.db-earn span{font-size:13px;color:var(--mut);font-weight:600}
 .db-rows{display:grid;gap:2px}.db-rows>div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px}.db-rows span{color:var(--mut)}
 .db-endbtns{display:flex;flex-direction:column;gap:8px}
+/* v0.2: chapters, heroes, gear, deals, vignette */
+.db-chap{display:flex;align-items:center;gap:8px;width:min(90vw,380px)}
+.db-arrow{width:44px;height:64px;border-radius:12px;background:var(--panel)!important;border:1px solid var(--line)!important;font-size:30px!important;line-height:1}.db-arrow:disabled{opacity:.3}
+.db-chapc{flex:1;min-width:0;border-radius:14px;padding:10px 12px;text-align:center;background:linear-gradient(180deg,rgba(90,56,24,.9),rgba(52,32,14,.92));border:1px solid var(--line)}
+.db-chapc.theme-canyon{background:linear-gradient(180deg,rgba(150,58,32,.92),rgba(80,26,12,.94));border-color:rgba(255,160,110,.4)}
+.db-chapc small{display:block;font:700 11px Cinzel,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.db-chapc b{display:block;font:900 19px Cinzel,Georgia,serif;margin:2px 0}.db-chapc em{display:block;font-style:normal;font-size:12px;color:var(--mut)}
+.db-locked{display:flex;align-items:center;gap:6px;font-weight:700;color:#4a2a10;font-size:13px}.db-locked .ic{color:#6b3b16}
+.db-big:disabled{filter:grayscale(.8);opacity:.6}
+.db-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.db-tile{min-height:64px;border-radius:14px;background:var(--panel)!important;border:1px solid var(--line)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:800!important;font-size:13px!important}
+.db-tile .ic{width:26px;height:26px;color:#ffd76a}
+.db-heroes{display:flex;flex-direction:column;gap:8px}
+.db-hero,.db-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid transparent}
+.db-hero.on,.db-item.on{border-color:var(--teal);background:rgba(47,179,166,.14)}
+.db-hero>.ic,.db-item>.ic{width:34px;height:34px;color:#ffd76a}
+.db-slot h3{margin:4px 0 6px;font:900 15px Cinzel,Georgia,serif;color:#ffe2a8}
+.db-slot{display:flex;flex-direction:column;gap:6px}
+.db-ibtns{display:flex;flex-direction:column;gap:5px}.db-ibtns .db-go,.db-ibtns .db-buy{min-height:40px;min-width:84px}
+.db-upt i{font-style:normal;color:var(--teal)}
+.db-skill.gear{border-color:rgba(120,220,255,.45)!important}.db-skill.gear .ic{color:#9fe6ff}
+.db-pick.deal h2{color:#ffb3a6}
+.db-devil{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#7a1a12,#2a0806);box-shadow:0 0 30px rgba(255,60,40,.5);animation:db-glow2 2s ease-in-out infinite}.db-devil .ic{width:44px;height:44px;color:#ff8a70}
+@keyframes db-glow2{50%{box-shadow:0 0 50px rgba(255,60,40,.75)}}
+.db-skill.devil{background:linear-gradient(180deg,#5a1610,#2e0a06)!important;border-color:rgba(255,110,90,.5)!important}.db-skill.devil .ic{color:#ff8a70}
+.db-skill em.cost{position:static;color:#ff9a8a;font-size:11.5px}
+#db-vig{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 90px 30px rgba(200,20,10,.65)}
+#db-vig.low{animation:db-pulse 1.1s ease-in-out infinite}
+#db-vig.hit{animation:db-hit .35s ease-out}
+@keyframes db-pulse{50%{opacity:.55}}
+@keyframes db-hit{0%{opacity:.9}100%{opacity:0}}
 @media (orientation:landscape){
   #db-hud{grid-template-columns:auto 1fr auto}.db-hpbar{grid-column:2;grid-row:1;align-self:center;justify-self:center;width:100%;max-width:300px}.db-r{grid-column:3}
   .db-boss{grid-column:1/-1}
   #db-toasts{top:calc(var(--top) + 54px)}
   #db-ghost{left:calc(var(--lft) + 30px);margin-left:0;bottom:calc(var(--bot) + 30px)}
-  .db-home{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:16px 40px}
+  .db-home{display:grid;grid-template-columns:auto auto;grid-template-areas:"logo btns" "chap btns" "lock btns";align-items:center;gap:8px 32px}
+  .db-logo{grid-area:logo}.db-chap{grid-area:chap}.db-locked{grid-area:lock}.db-btns{grid-area:btns}
+  .db-logo span{font-size:min(60px,15vh)}.db-sun{width:64px;height:64px;margin-bottom:-26px}
+  .db-btns{gap:8px}.db-btns .db-big{min-height:48px}.db-tile{min-height:54px}
+  .db-home>.db-bank{position:fixed;top:calc(var(--top) + 4px);right:var(--rgt)}.db-home>.db-ver{position:fixed;bottom:4px;right:var(--rgt)}
   .db-skill{min-height:150px}
   .db-endbtns{flex-direction:row;flex-wrap:wrap}.db-endbtns>*{flex:1 1 30%}
 }
@@ -146,6 +181,6 @@ body:not(.db-ingame) #db-hud,body:not(.db-ingame) #db-stick,body:not(.db-ingame)
 <body>
 <canvas id="c"></canvas>
 <div id="ui"></div>
-<script src="app.js?v=d8e5d9c3"></script>
+<script src="app.js?v=84726146"></script>
 </body>
 </html>
