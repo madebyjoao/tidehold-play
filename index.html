@@ -237,6 +237,12 @@ body:not(.db-ingame) #db-hud,body:not(.db-ingame) #db-stick,body:not(.db-ingame)
 .db-it .ic{width:36px;height:36px;color:#fff3dc;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 .db-it em{position:absolute;left:0;right:0;bottom:-1px;font-style:normal;font-size:10px;font-weight:900;text-align:center;background:rgba(0,0,0,.5);border-radius:0 0 10px 10px;line-height:15px}
 .db-it .eq{position:absolute;top:-6px;left:-6px;font-style:normal;font-size:10px;font-weight:900;background:var(--teal);border-radius:7px;width:18px;height:18px;display:grid;place-items:center}
+.db-kind{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;background:rgba(20,12,6,.82);box-shadow:inset 0 0 0 1.5px var(--k)}.db-it .db-kind .ic{width:12px;height:12px;color:var(--k);filter:none}
+.db-mrow .db-it .db-kind{width:15px;height:15px;top:2px;right:2px}.db-mrow .db-it .db-kind .ic{width:10px;height:10px}
+.db-filters{display:flex;gap:5px;overflow-x:auto;padding:2px 1px 4px;-webkit-overflow-scrolling:touch}
+.db-filters button{flex:none;display:flex;align-items:center;gap:4px;height:32px;padding:0 10px!important;border-radius:16px;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.1)!important;font-weight:800!important;font-size:12.5px!important}
+.db-filters button.on{background:linear-gradient(180deg,#3fc6b8,#1d8077)!important;border-color:transparent!important}.db-filters button:disabled{opacity:.35}
+.db-kind.in{position:static;width:16px;height:16px}.db-kind.in .ic{width:11px;height:11px;color:var(--k)}
 .db-it .nw{position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #2a1a0e}
 .db-it.r0{--rc:#a7aeb6}.db-it.r1{--rc:#5fd16d}.db-it.r2{--rc:#4fa8ff}.db-it.r3{--rc:#b770ff}.db-it.r4{--rc:#ffb52e}
 .db-it.r3,.db-it.r4{animation:db-shine 2.6s ease-in-out infinite}
@@ -343,6 +349,6 @@ body:not(.db-ingame) #db-hud,body:not(.db-ingame) #db-stick,body:not(.db-ingame)
 <body>
 <canvas id="c"></canvas>
 <div id="ui"></div>
-<script src="app.js?v=ce2b95bc"></script>
+<script src="app.js?v=b61c07ff"></script>
 </body>
 </html>
