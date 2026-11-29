@@ -57,8 +57,10 @@ body:not(.db-ingame) #db-hud,body:not(.db-ingame) #db-stick,body:not(.db-ingame)
 .db-num{position:absolute;transform:translate(-50%,-50%);font:900 15px -apple-system,sans-serif;color:#fff;text-shadow:0 1px 0 #5a2f12,0 0 4px rgba(90,47,18,.8);animation:db-up .7s ease-out forwards;white-space:nowrap}
 .db-num.crit{color:#ffd23a;font-size:20px}.db-num.burn{color:#ffb347;font-size:12px}.db-num.poison{color:#9dff6a;font-size:12px}.db-num.hurt{color:#ff6b5a;font-size:18px}.db-num.dodge{color:#d8f6ff;font-size:14px}.db-num.heal{color:#7dffa0;font-size:15px}
 @keyframes db-up{from{opacity:1;margin-top:0}to{opacity:0;margin-top:-34px}}
-#db-toasts{position:absolute;top:calc(var(--top) + 96px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:min(92vw,420px)}
+#ui.pg #db-toasts{top:auto;bottom:calc(var(--bot) + 18px)}
+#db-toasts{z-index:30;position:absolute;top:calc(var(--top) + 96px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:min(92vw,420px)}
 .db-toast{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;text-align:center;animation:db-in .3s;transition:opacity .4s}
+.db-toast .tst{width:18px;height:18px;vertical-align:-3px;color:#ffd257}.db-toast.trophy{border-color:#ffd257;background:linear-gradient(180deg,rgba(110,76,18,.95),rgba(60,38,8,.95))}
 .db-toast.boss{border-color:var(--red);background:rgba(90,18,10,.88)}.db-toast.gold{border-color:var(--gold)}.db-toast.out{opacity:0}
 @keyframes db-in{from{opacity:0;transform:translateY(-8px)}}
 /* overlays */
@@ -143,6 +145,29 @@ body:not(.db-ingame) #db-hud,body:not(.db-ingame) #db-stick,body:not(.db-ingame)
 .db-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .db-tile{min-height:64px;border-radius:14px;background:var(--panel)!important;border:1px solid var(--line)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:800!important;font-size:13px!important}
 .db-tile .ic{width:26px;height:26px;color:#ffd76a}
+.db-row3.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.db-row3.five .db-tile{font-size:11.5px!important;position:relative;padding:0 2px}
+.db-badge{position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font-weight:900;font-size:12px;line-height:20px;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.db-qreset{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px;padding:2px 4px}.db-qreset .ic{width:18px;height:18px;color:#ffd76a}.db-qreset b{color:var(--ink)}
+.db-q,.db-ach{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:linear-gradient(180deg,rgba(90,58,28,.85),rgba(50,30,14,.9));border:1px solid var(--line)}
+.db-q.done,.db-ach.done{border-color:rgba(255,205,90,.75);box-shadow:0 0 14px rgba(255,190,60,.25)}
+.db-q.claimed{opacity:.6}.db-ach.complete{background:linear-gradient(180deg,rgba(120,88,24,.85),rgba(60,40,10,.9));border-color:rgba(255,210,87,.45)}
+.db-q.bonus{background:linear-gradient(180deg,rgba(40,90,84,.85),rgba(18,48,44,.9));border-color:rgba(120,230,210,.35)}
+.db-qic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08)}.db-qic .ic{width:30px;height:30px;color:#ffe2a8}
+.db-qic.tier{border:2px solid var(--tc);box-shadow:0 0 10px color-mix(in srgb,var(--tc) 45%,transparent)}.db-qic.chest .ic{color:#ffd257}
+.db-qt{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.db-qt>b{font-size:14.5px;display:flex;align-items:center;justify-content:space-between;gap:6px}.db-qt small{color:var(--mut);font-size:12.5px}.db-qt small em{color:#ffd257;font-style:normal;font-weight:800}
+.db-qbar{position:relative;height:16px;border-radius:8px;background:rgba(0,0,0,.35);overflow:hidden}.db-qbar span{position:absolute;inset:0 auto 0 0;background:linear-gradient(180deg,#7be3c9,#2fa58f)}.db-q.done .db-qbar span,.db-ach.done .db-qbar span{background:linear-gradient(180deg,#ffe07a,#d79a1c)}
+.db-qbar em{position:relative;display:block;text-align:center;font-weight:800;font-size:11px;line-height:16px;font-style:normal;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.db-rws{display:flex;gap:6px;flex-wrap:wrap}.db-rw{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:8px;background:rgba(0,0,0,.25);font-weight:800;font-size:12px}.db-rw .ic{width:14px;height:14px;color:var(--c,var(--gold))}.db-rw.gold{color:#ffd98a}
+.db-q .db-buy,.db-q .db-go,.db-ach .db-buy{min-width:70px;min-height:42px}
+.db-qok{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(47,179,166,.25)}.db-qok .ic{width:24px;height:24px;color:#7be3c9}.db-qok.gold{background:rgba(255,210,87,.18)}.db-qok.gold .ic{color:#ffd257}
+.db-pips{display:flex;gap:5px}.db-pips i{width:22px;height:8px;border-radius:4px;background:rgba(0,0,0,.35)}.db-pips i.on{background:#7be3c9}
+.db-medals{display:flex;gap:3px}.db-medals i{width:22px;height:18px;border-radius:5px;font-weight:900;font-size:10px;line-height:18px;font-style:normal;text-align:center;background:rgba(0,0,0,.3);color:rgba(255,255,255,.35)}
+.db-medals i.ready{color:var(--m);box-shadow:inset 0 0 0 1px var(--m)}.db-medals i.on{background:var(--m);color:#2a1a0e}
+.db-titles{display:flex;flex-direction:column;gap:6px}.db-titles small{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em}.db-titles>div{display:flex;flex-wrap:wrap;gap:6px}
+.db-titles button{padding:6px 11px!important;border-radius:16px;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.12)!important;font-weight:800!important;font-size:13px!important}.db-titles button.on{background:linear-gradient(180deg,#3fc6b8,#1d8077)!important;border-color:transparent!important}
+.db-titles em{color:var(--mut);font-size:12.5px;align-self:center}
+.db-achsum{display:flex;align-items:center;gap:8px;padding:2px 4px}.db-achsum .ic{width:24px;height:24px;color:#ffd257}.db-achsum b{font-size:17px}.db-achsum span{color:var(--mut);font-size:13px}
+.db-pbody.quests{max-width:560px;width:100%;margin:0 auto}
 .db-heroes{display:flex;flex-direction:column;gap:8px}
 .db-hero,.db-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid transparent}
 .db-hero.on,.db-item.on{border-color:var(--teal);background:rgba(47,179,166,.14)}
@@ -286,6 +311,6 @@ body:not(.db-ingame) #db-hud,body:not(.db-ingame) #db-stick,body:not(.db-ingame)
 <body>
 <canvas id="c"></canvas>
 <div id="ui"></div>
-<script src="app.js?v=5bd6adea"></script>
+<script src="app.js?v=3ac30f44"></script>
 </body>
 </html>
