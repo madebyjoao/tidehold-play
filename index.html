@@ -41,8 +41,8 @@ body:not(.db-ingame) #db-hud,body:not(.db-ingame) #db-stick,body:not(.db-ingame)
 .db-hpbar b{position:relative;display:block;text-align:center;font-size:11px;line-height:15px;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .db-boss{grid-column:1/-1;display:none;flex-direction:column;align-items:center;gap:3px;margin-top:2px}
 .db-boss.show{display:flex}.db-boss b{font:900 14px Cinzel,Georgia,serif;letter-spacing:.06em;text-shadow:0 2px 6px rgba(0,0,0,.6)}
-.db-boss>span{width:min(86vw,420px);height:12px;border-radius:7px;background:rgba(42,26,14,.8);border:1px solid rgba(255,120,90,.5);overflow:hidden}
-.db-boss>span span{display:block;height:100%;width:100%;background:linear-gradient(180deg,#ff7a5a,#b8261b);transition:width .15s}
+.db-boss>span{width:min(86vw,420px);height:13px;border-radius:7px;background:#000;border:1.5px solid rgba(255,214,10,.75);overflow:hidden}
+.db-boss>span span{display:block;height:100%;width:100%;background:linear-gradient(180deg,#ffe24a,#f0b400);transition:width .15s}
 /* joystick */
 #db-stick{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:2px solid rgba(255,246,230,.45);background:rgba(42,26,14,.18);display:none}
 #db-stick.on{display:block}
@@ -415,6 +415,6 @@ p.db-cp{display:block;text-align:center;line-height:1.4}
 <body>
 <canvas id="c"></canvas>
 <div id="ui"></div>
-<script src="app.js?v=3dfe615c"></script>
+<script src="app.js?v=c5ab4b9c"></script>
 </body>
 </html>
