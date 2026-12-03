@@ -54,9 +54,9 @@ body:not(.db-ingame) #db-hud,body:not(.db-ingame) #db-stick,body:not(.db-ingame)
 .db-knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(255,246,230,.75);box-shadow:0 2px 10px rgba(0,0,0,.3)}
 /* numbers & toasts */
 #db-nums{position:absolute;inset:0;overflow:hidden}
-.db-num{position:absolute;transform:translate(-50%,-50%);font:900 15px -apple-system,sans-serif;color:#fff;text-shadow:0 1px 0 #5a2f12,0 0 4px rgba(90,47,18,.8);animation:db-up .7s ease-out forwards;white-space:nowrap}
+.db-num{position:absolute;left:0;top:0;font:900 15px -apple-system,sans-serif;color:#fff;text-shadow:0 1px 0 #5a2f12,0 -1px 0 #5a2f12,1px 0 0 #5a2f12,-1px 0 0 #5a2f12;animation:db-up .7s ease-out forwards;white-space:nowrap;will-change:transform,opacity;pointer-events:none}
 .db-num.crit{color:#ffd23a;font-size:20px}.db-num.burn{color:#ffb347;font-size:12px}.db-num.poison{color:#9dff6a;font-size:12px}.db-num.hurt{color:#ff6b5a;font-size:18px}.db-num.dodge{color:#d8f6ff;font-size:14px}.db-num.heal{color:#7dffa0;font-size:15px}
-@keyframes db-up{from{opacity:1;margin-top:0}to{opacity:0;margin-top:-34px}}
+@keyframes db-up{from{opacity:1;transform:translate(var(--x),var(--y)) translate(-50%,-50%)}to{opacity:0;transform:translate(var(--x),calc(var(--y) - 34px)) translate(-50%,-50%)}}@keyframes db-up2{from{opacity:1;transform:translate(var(--x),var(--y)) translate(-50%,-50%)}to{opacity:0;transform:translate(var(--x),calc(var(--y) - 34px)) translate(-50%,-50%)}}
 #ui.pg #db-toasts{top:auto;bottom:calc(var(--bot) + 18px)}
 #db-toasts{z-index:30;position:absolute;top:calc(var(--top) + 96px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:min(92vw,420px)}
 .db-toast{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;text-align:center;animation:db-in .3s;transition:opacity .4s}
@@ -415,6 +415,6 @@ p.db-cp{display:block;text-align:center;line-height:1.4}
 <body>
 <canvas id="c"></canvas>
 <div id="ui"></div>
-<script src="app.js?v=f9b5003f"></script>
+<script src="app.js?v=3dfe615c"></script>
 </body>
 </html>
